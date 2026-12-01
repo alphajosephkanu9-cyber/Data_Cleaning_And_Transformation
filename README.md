@@ -1,37 +1,68 @@
 # Retail Sales Data Analysis
 
 ## Project Overview
-This project analyzes retail sales data using SQL to evaluate business performance, understand customer purchasing behavior, and identify key trends across operational areas.
+This project focuses on preparing, cleaning, and analyzing retail sales data using SQL. Its primary goal is to improve the quality and reliability of raw datasets through a structured data preparation workflow before conducting business analysis.
 
-Following a structured analytical workflow—from initial data inspection and cleaning to business-focused querying—the project transforms raw sales records into actionable insights that support performance tracking, opportunity identification, and data-driven decision-making.
+The workflow starts by inspecting original datasets to uncover data quality issues, followed by systematic cleaning and validation steps that produce consistent, analysis-ready tables. Once a dependable data foundation is in place, the project moves into business-focused SQL analysis covering overall performance, sales trends, product performance, customer behavior, store performance, discounts, profitability, and payment methods—demonstrating how disciplined data preparation supports reliable business insights.
 
 ## Tools & Technologies
-* **MySQL:** Database management, data cleaning, transformation, and analytical querying.
-* **MySQL Workbench:** Writing, executing, and organizing SQL scripts and queries.
+* **MySQL:** Database creation, data inspection, cleaning, transformation, and business analysis.
+* **MySQL Workbench:** Writing, executing, organizing, and managing SQL scripts and queries.
 
-## Project Structure & Workflow
-* **01. Data Check:** Inspects the raw dataset prior to modification to understand its schema, evaluate data quality, and flag potential issues that could skew downstream analysis.
-* **02. Data Cleaning:** Uses separate working tables to preserve raw source data while resolving quality and consistency issues, establishing a reliable foundation for analysis.
-* **03. Category Analysis:** Evaluates sales performance across product categories to measure overall contribution, compare performance, and pinpoint where revenue is concentrated.
-* **04. Overall KPIs:** Calculates core performance indicators to summarize high-level retail business health and set a baseline for deeper analysis.
-* **05. Sales Trends:** Tracks how sales perform over time to uncover recurring patterns, period-over-period shifts, and planning opportunities.
-* **06. Product Analysis:** Compares individual product performance to identify top revenue drivers and differences across product lines.
-* **07. Store Analysis:** Examines performance across store locations to highlight top-performing sites and regional or operational differences.
-* **08. Customer Analysis:** Explores customer purchasing behavior, activity, and revenue contribution to better understand buyer segments.
-* **09. Discount Analysis:** Assesses how discounting relates to sales volume and customer purchasing activity, evaluating the impact of promotional pricing on business performance.
-* **10. Profitability Analysis:** Evaluates financial performance across products and sales activity to identify profitable items and understand how sales volume relates to profitability.
-* **11. Payment Analysis:** Examines transaction distribution and customer payment preferences across payment methods.
+## Project Workflow
+
+### Data Preparation & Quality Assurance
+
+#### 01. Data Quality Assessment & Initial Inspection
+Examines raw datasets prior to modification to understand their structure, organization, and quality before making changes that could alter or lose information. Key checks include:
+* **Dataset Structure:** Reviewing available tables, columns, and relationships to understand how the data is organized.
+* **Column Identification:** Inspecting column names for unclear, inconsistent, or misimported fields.
+* **Data Types:** Verifying appropriate types across dates, numeric fields, and text columns.
+* **Duplicate Records:** Checking for repeated rows that could distort aggregations and metrics.
+* **Missing Information:** Identifying incomplete records and locating columns with missing values.
+* **Value Consistency:** Reviewing numeric and text fields for unusual, inconsistent, or invalid values.
+* **Date Formats:** Checking date columns for formatting differences that could affect time-based calculations.
+
+#### 02. Data Cleaning & Transformation
+Resolves the data quality issues identified during initial inspection using staging/working tables so original source tables remain intact for reference and comparison:
+* **A. Creating Working Copies of Original Tables:** Duplicates source tables into working tables to create a safe, auditable environment for transformations and side-by-side comparisons.
+* **B. Identifying and Handling Duplicate Records:** Flags repeated rows, distinguishes true duplicates from legitimate repeat transactions, and removes confirmed unnecessary duplicates without losing valid sales records.
+* **C. Identifying and Handling Missing Values:** Locates `NULL` and incomplete values across key columns, evaluates how each field affects analysis, and preserves valid records rather than making unnecessary removals or replacements.
+* **D. Standardizing Date Formats:** Inspects raw date representations, converts inconsistent dates into standard SQL date formats, and verifies valid dates for accurate time-series analysis.
+* **E. Identifying Invalid and Unusual Numerical Values:** Checks quantities, amounts, and other numeric fields for unexpected negative or extreme values, separating valid business adjustments from invalid entries.
+* **F. Correcting Column Names and Unnecessary Fields:** Drops irrelevant imported columns, standardizes unclear or inconsistent column names, and organizes schemas for readable, maintainable SQL queries.
+* **G. Reviewing Data Types and Consistency:** Audits final working table schemas and column types across dates, numbers, and text so filtering, grouping, comparisons, and calculations run cleanly.
+
+#### 03. Data Validation & Final Quality Checks
+Re-inspects working tables after cleaning to confirm accuracy and completeness before analysis begins:
+* Re-checking duplicate records after deduplication.
+* Reviewing remaining missing values in critical fields.
+* Verifying standardized date formats and conversions.
+* Checking numeric columns for lingering anomalies.
+* Confirming final table structures and column names.
+* Comparing cleaned working tables against raw source data to ensure valid records were preserved.
+
+---
+
+### Business Analysis
+
+* **04. Category Analysis:** Compares sales across product categories to measure revenue contribution, identify top categories, and highlight areas needing attention.
+* **05. Overall KPIs:** Computes core summary metrics to establish a high-level baseline of retail business health before diving into granular segments.
+* **06. Sales Trends:** Tracks performance over time to uncover recurring patterns, period shifts, and opportunities for planning and forecasting.
+* **07. Product Analysis:** Evaluates individual product performance to separate top sellers from underperformers and guide merchandising and inventory decisions.
+* **08. Store Analysis:** Compares performance across store locations to identify high-performing sites, spot regional differences, and highlight operational opportunities.
+* **09. Customer Analysis:** Examines purchasing behavior, activity, and revenue contribution to identify high-value customers and support retention strategies.
+* **10. Discount Analysis:** Evaluates how discounts relate to sales volume and buyer activity to weigh promotional demand against revenue protection.
+* **11. Profitability Analysis:** Reviews profit-related metrics across products and sales activity to see how effectively revenue converts into profit and support commercial decisions.
+* **12. Payment Analysis:** Analyzes transaction distribution and buyer preferences across payment methods and channels.
 
 ## Project Objectives
-* Assess and improve the quality of raw retail sales data.
-* Calculate key business performance indicators (KPIs).
-* Analyze sales trends and product-level performance.
-* Evaluate category and store contributions to overall results.
-* Explore customer purchasing behavior and payment preferences.
-* Examine how discounts affect sales and how revenue aligns with profitability.
+* Identify and resolve data quality issues in raw retail datasets.
+* Build a structured, repeatable data cleaning and validation workflow.
+* Standardize data formats and schemas for reliable querying.
+* Evaluate overall business performance through core KPIs.
+* Analyze sales trends across categories, products, and store locations.
+* Explore customer purchasing behavior, discount impact, profitability, and payment preferences.
 
 ## Project Outcome
-This project demonstrates end-to-end SQL execution across the analytics lifecycle—moving from raw data auditing and staging-table cleaning to structured business analysis across core retail functions. Organizing the queries by business domain makes the findings clear, repeatable, and practical for evaluating retail performance and guiding decisions.
-
-## Skills Demonstrated
-`SQL` · `Data Cleaning` · `Data Quality Assessment` · `Data Transformation` · `Business Analysis` · `KPI Development` · `Sales Analysis` · `Customer Analysis` · `Profitability Analysis` · `Data Interpretation`
+This project highlights data preparation as the foundation of reliable analytics. By inspecting raw data, cleaning within separate working tables, validating results, and executing
