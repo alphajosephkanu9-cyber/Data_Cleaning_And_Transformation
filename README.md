@@ -1,4 +1,4 @@
-# Retail Sales Data Analysis
+# Data Cleaning & Transformation
 
 ## Project Overview
 This project focuses on preparing, cleaning, and analyzing retail sales data using SQL. Its primary goal is to improve the quality and reliability of raw datasets through a structured data preparation workflow before conducting business analysis.
